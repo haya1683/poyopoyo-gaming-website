@@ -739,3 +739,30 @@ section {
         grid-template-columns: 1fr;
     }
 }
+
+.movies {
+    padding: 100px 20px;
+    text-align: center;
+    background: #111;
+    color: white;
+}
+
+.movies h2 {
+    font-size: 40px;
+    color: #e91e63;
+    font-family: 'Orbitron', sans-serif;
+}
+
+.video-container {
+    max-width: 1000px;
+    margin: 40px auto 0;
+    border: 2px solid #e91e63;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(233, 30, 99, 0.3);
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+}

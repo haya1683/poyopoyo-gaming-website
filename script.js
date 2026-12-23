@@ -348,3 +348,60 @@ rainbowStyle.textContent = `
     }
 `;
 document.head.appendChild(rainbowStyle); 
+
+/* =========================
+   MOVIE GALLERY
+   動画を増やすときは movies 配列に項目を追加してください。
+========================= */
+
+const movies = [
+    {
+        file: "のどあめ2026クリップまとめ.mp4",
+        title: "のどあめ 2026 CLIP",
+        description: "2026年のVALORANTクリップまとめ",
+        category: "HIGHLIGHTS"
+    }
+];
+
+const movieGrid = document.querySelector("#movie-grid");
+
+if (movieGrid) {
+    movies.forEach((movie, index) => {
+        const card = document.createElement("article");
+        card.className = "movie-card";
+
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+
+        const source = document.createElement("source");
+        source.src = `videos/${movie.file}`;
+        source.type = "video/mp4";
+        video.appendChild(source);
+
+        // 別の動画を再生したら、再生中の動画を一時停止
+        video.addEventListener("play", () => {
+            movieGrid.querySelectorAll("video").forEach(otherVideo => {
+                if (otherVideo !== video) otherVideo.pause();
+            });
+        });
+
+        const info = document.createElement("div");
+        info.className = "movie-info";
+
+        const label = document.createElement("span");
+        label.className = "movie-number";
+        label.textContent = `MOVIE ${String(index + 1).padStart(2, "0")} / ${movie.category}`;
+
+        const title = document.createElement("h3");
+        title.textContent = movie.title;
+
+        const description = document.createElement("p");
+        description.textContent = movie.description;
+
+        info.append(label, title, description);
+        card.append(video, info);
+        movieGrid.appendChild(card);
+    });
+}

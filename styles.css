@@ -833,11 +833,20 @@ section {
     background: #000000;
 }
 
-/* K-chan専用：画像を少し小さくする */
+/* K-chan専用：画像を中央に配置 */
+.kchan-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .kchan-avatar img {
-    width: 92%;
-    height: 92%;
+    width: 92px;
+    height: 92px;
+    flex: 0 0 92px;
     object-fit: cover;
+    object-position: center;
     border-radius: 50%;
     display: block;
+    margin: 0;
 }

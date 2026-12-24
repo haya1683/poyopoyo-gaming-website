@@ -832,10 +832,12 @@ section {
     border-radius: 12px;
     background: #000000;
 }
-/* メンバー画像を丸く表示 */
+/* メンバー画像：丸型＋ピンクの枠 */
 .member-avatar {
     overflow: hidden;
     border-radius: 50%;
+    border: 3px solid #e91e63;
+    box-shadow: 0 0 12px rgba(233, 30, 99, 0.5);
 }
 
 .member-avatar img {

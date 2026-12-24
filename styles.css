@@ -833,8 +833,8 @@ section {
     background: #000000;
 }
 
-/* K-chanの画像だけ少し小さくして、元の背景を見せる */
-.member-avatar:has(img) img {
+/* K-chan専用：画像を少し小さくする */
+.kchan-avatar img {
     width: 92%;
     height: 92%;
     object-fit: cover;

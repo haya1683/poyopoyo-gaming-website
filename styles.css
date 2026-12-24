@@ -833,24 +833,30 @@ section {
     background: #000000;
 }
 
-/* K-chan専用：細いグラデーション枠 */
-.kchan-avatar {
-    background: linear-gradient(45deg, #e91e63, #9c27b0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+/* K-chan専用：ピンク～紫の細い枠 */
+.member-avatar.kchan-avatar {
+    width: 100px !important;
+    height: 100px !important;
+    background: linear-gradient(45deg, #e91e63, #9c27b0) !important;
+    border: none !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden;
 }
 
-.kchan-avatar img {
-    width: 96px;
-    height: 96px;
-    flex: 0 0 96px;
+.member-avatar.kchan-avatar img {
+    width: 96px !important;
+    height: 96px !important;
+    max-width: none !important;
+    max-height: none !important;
     object-fit: cover;
     object-position: center;
     border-radius: 50%;
-    border: none;
-    outline: none;
-    box-shadow: none;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
     display: block;
-    margin: 0;
+    margin: 0 !important;
 }

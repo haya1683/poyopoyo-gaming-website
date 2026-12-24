@@ -825,8 +825,10 @@ section {
 .movie-card iframe {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
     height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
     border: none;
     border-radius: 12px;
+    background: #000000;
 }

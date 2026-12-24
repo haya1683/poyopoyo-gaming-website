@@ -351,16 +351,19 @@ document.head.appendChild(rainbowStyle);
 
 /* =========================
    MOVIE GALLERY
-   動画を増やすときは movies 配列に項目を追加してください。
+   YouTube・MP4両方に対応
 ========================= */
 
 const movies = [
     {
-        file: "のどあめ2026クリップまとめ.mp4",
+        type: "youtube",
+        url: "https://www.youtube.com/embed/ABC123xyz",
         title: "のどあめ 2026 CLIP",
         description: "2026年のVALORANTクリップまとめ",
         category: "HIGHLIGHTS"
     }
+
+    // 2本目以降もここに追加できます
 ];
 
 const movieGrid = document.querySelector("#movie-grid");
@@ -370,22 +373,31 @@ if (movieGrid) {
         const card = document.createElement("article");
         card.className = "movie-card";
 
-        const video = document.createElement("video");
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
+        let player;
 
-        const source = document.createElement("source");
-        source.src = `videos/${movie.file}`;
-        source.type = "video/mp4";
-        video.appendChild(source);
+        if (movie.type === "youtube") {
+            player = document.createElement("iframe");
+            player.src = movie.url;
+            player.title = movie.title;
+            player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            player.allowFullscreen = true;
+        } else {
+            player = document.createElement("video");
+            player.controls = true;
+            player.playsInline = true;
+            player.preload = "metadata";
 
-        // 別の動画を再生したら、再生中の動画を一時停止
-        video.addEventListener("play", () => {
-            movieGrid.querySelectorAll("video").forEach(otherVideo => {
-                if (otherVideo !== video) otherVideo.pause();
+            const source = document.createElement("source");
+            source.src = `videos/${movie.file}`;
+            source.type = "video/mp4";
+            player.appendChild(source);
+
+            player.addEventListener("play", () => {
+                movieGrid.querySelectorAll("video").forEach(otherVideo => {
+                    if (otherVideo !== player) otherVideo.pause();
+                });
             });
-        });
+        }
 
         const info = document.createElement("div");
         info.className = "movie-info";
@@ -401,7 +413,7 @@ if (movieGrid) {
         description.textContent = movie.description;
 
         info.append(label, title, description);
-        card.append(video, info);
+        card.append(player, info);
         movieGrid.appendChild(card);
     });
 }

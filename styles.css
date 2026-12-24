@@ -833,20 +833,24 @@ section {
     background: #000000;
 }
 
-/* K-chan専用：画像を中央に配置 */
+/* K-chan専用：細いグラデーション枠 */
 .kchan-avatar {
+    background: linear-gradient(45deg, #e91e63, #9c27b0);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .kchan-avatar img {
-    width: 92px;
-    height: 92px;
-    flex: 0 0 92px;
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
     object-fit: cover;
     object-position: center;
     border-radius: 50%;
+    border: none;
+    outline: none;
+    box-shadow: none;
     display: block;
     margin: 0;
 }

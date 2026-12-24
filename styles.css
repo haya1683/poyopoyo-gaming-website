@@ -821,3 +821,12 @@ section {
         grid-template-columns: 1fr;
     }
 }
+/* YouTube動画の表示設定 */
+.movie-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
+    border-radius: 12px;
+}

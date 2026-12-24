@@ -357,7 +357,7 @@ document.head.appendChild(rainbowStyle);
 const movies = [
     {
         type: "youtube",
-        url: "https://youtu.be/0xujPShQdo4",
+        url: "https://www.youtube.com/embed/0xujPShQdo4",
         title: "のどあめ 2026 CLIP",
         description: "2026年のVALORANTクリップまとめ",
         category: "HIGHLIGHTS"

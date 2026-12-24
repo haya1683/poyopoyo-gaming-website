@@ -832,12 +832,19 @@ section {
     border-radius: 12px;
     background: #000000;
 }
-/* メンバー画像：丸型＋ピンクの枠 */
+/* メンバー画像：元デザインに合わせた丸型グラデーション枠 */
 .member-avatar {
-    overflow: hidden;
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(45deg, #e91e63, #9c27b0);
     border-radius: 50%;
-    border: 3px solid #e91e63;
-    box-shadow: 0 0 12px rgba(233, 30, 99, 0.5);
+    padding: 3px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 0 12px rgba(233, 30, 99, 0.4);
 }
 
 .member-avatar img {

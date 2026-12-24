@@ -833,11 +833,12 @@ section {
     background: #000000;
 }
 
-/* K-chan専用：元デザインに合わせたピンク・紫の枠 */
-.member-avatar.kchan-avatar {
+/* K-chan専用：ピンク～紫のグラデーション枠 */
+.member-card:last-child .member-avatar.kchan-avatar {
     width: 100px;
     height: 100px;
-    background: linear-gradient(45deg, #e91e63, #9c27b0);
+    background: linear-gradient(45deg, #e91e63, #9c27b0) !important;
+    border: none;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -845,15 +846,17 @@ section {
     overflow: hidden;
 }
 
-.member-avatar.kchan-avatar img {
-    width: 94px;
-    height: 94px;
-    min-width: 94px;
-    min-height: 94px;
+.member-card:last-child .member-avatar.kchan-avatar img {
+    width: 96px;
+    height: 96px;
+    min-width: 96px;
+    min-height: 96px;
     object-fit: cover;
     object-position: center;
-    border-radius: 50%;
     border: none;
+    outline: none;
+    box-shadow: none;
+    border-radius: 50%;
     display: block;
     margin: 0;
 }

@@ -415,7 +415,7 @@ if (movieGrid) {
             media.allow =
                 "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
             media.allowFullscreen = true;
-            media.referrerPolicy = "origin";
+            media.referrerPolicy = "strict-origin-when-cross-origin";
 
         } else {
             media = document.createElement("video");

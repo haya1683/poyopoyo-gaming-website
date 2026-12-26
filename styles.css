@@ -1162,3 +1162,15 @@ section {
     font-size: 0.85rem;
     margin-bottom: 12px;
 }
+
+
+/* YouTube動画の表示 */
+.movie-card iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: none;
+    border-radius: 10px;
+    background: #000;
+}

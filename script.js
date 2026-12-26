@@ -747,3 +747,213 @@ if (movieGrid) {
     });
 
 })();
+
+
+/* ==========================================
+   NEWS投稿機能（ブラウザ内の仮実装）
+   ========================================== */
+
+(() => {
+    const form = document.querySelector("#news-post-form");
+    const newsList = document.querySelector("#news-list");
+
+    if (!form || !newsList) {
+        console.warn("NEWS投稿機能：必要なHTML要素が見つかりません。");
+        return;
+    }
+
+    // NEWS記事のデザイン
+    const style = document.createElement("style");
+    style.textContent = `
+        .news-post-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(233,30,99,0.35);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+            text-align: left;
+            animation: newsPostAppear .35s ease;
+        }
+
+        .news-post-card h3 {
+            color: #fff;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+
+        .news-post-meta {
+            color: #00bcd4;
+            font-size: .9rem;
+            margin-bottom: 14px;
+            line-height: 1.8;
+        }
+
+        .news-post-body {
+            color: #ddd;
+            white-space: pre-wrap;
+            line-height: 1.8;
+            margin-top: 12px;
+        }
+
+        .news-post-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .news-post-images img {
+            width: 100%;
+            max-height: 240px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        @keyframes newsPostAppear {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // 任意項目が選択されているか確認
+    function isFieldEnabled(fieldName) {
+        const checkbox = form.querySelector(
+            `[data-news-field="${fieldName}"]`
+        );
+        return checkbox ? checkbox.checked : false;
+    }
+
+    // 記事を作成
+    function createNewsPost() {
+        const title = document.querySelector("#news-title").value.trim();
+        const date = document.querySelector("#news-date").value;
+        const time = document.querySelector("#news-time").value;
+        const body = document.querySelector("#news-body").value.trim();
+
+        const participantMode =
+            document.querySelector("#news-participant-mode").value;
+
+        const participantCount =
+            document.querySelector("#news-participant-count").value;
+
+        const imageInput = document.querySelector("#news-images");
+        const images = imageInput ? Array.from(imageInput.files) : [];
+
+        if (!title) {
+            alert("タイトルを入力してください。");
+            return false;
+        }
+
+        const article = document.createElement("article");
+        article.className = "news-post-card";
+
+        // タイトル
+        const heading = document.createElement("h3");
+        heading.textContent = title;
+        article.appendChild(heading);
+
+        // 日時・参加人数
+        const meta = document.createElement("div");
+        meta.className = "news-post-meta";
+
+        const metaItems = [];
+
+        if (isFieldEnabled("date") && date) {
+            metaItems.push(`開催日：${date}`);
+        }
+
+        if (isFieldEnabled("time") && time) {
+            metaItems.push(`時間：${time}`);
+        }
+
+        if (isFieldEnabled("participants")) {
+            if (participantMode === "unlimited") {
+                metaItems.push("参加人数：制限なし");
+            } else if (participantCount) {
+                metaItems.push(`参加人数：${participantCount}人`);
+            }
+        }
+
+        meta.textContent = metaItems.join("　/ ");
+
+        if (metaItems.length > 0) {
+            article.appendChild(meta);
+        }
+
+        // 本文
+        if (isFieldEnabled("body") && body) {
+            const paragraph = document.createElement("p");
+            paragraph.className = "news-post-body";
+            paragraph.textContent = body;
+            article.appendChild(paragraph);
+        }
+
+        // 画像
+        if (images.length > 0) {
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "news-post-images";
+
+            images.forEach(file => {
+                if (!file.type.startsWith("image/")) return;
+
+                const image = document.createElement("img");
+                image.src = URL.createObjectURL(file);
+                image.alt = title;
+
+                imageContainer.appendChild(image);
+            });
+
+            if (imageContainer.children.length > 0) {
+                article.appendChild(imageContainer);
+            }
+        }
+
+        // NEWS一覧の先頭に追加
+        const emptyState = newsList.querySelector(".news-empty-state");
+        if (emptyState) {
+            emptyState.remove();
+        }
+
+        newsList.prepend(article);
+
+        return true;
+    }
+
+    // 既存の確認用submit処理より先に実行する
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const success = createNewsPost();
+
+        if (success) {
+            alert("NEWS記事を追加しました！");
+
+            form.reset();
+
+            // リセット後に表示状態を更新
+            form.querySelectorAll("[data-news-field]").forEach(checkbox => {
+                checkbox.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+            });
+
+            const participantMode =
+                document.querySelector("#news-participant-mode");
+
+            if (participantMode) {
+                participantMode.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+            }
+        }
+    }, true);
+
+})();

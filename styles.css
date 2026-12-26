@@ -862,22 +862,41 @@ section {
 }
 
 
-/* Xプロフィールリンク内のメンバーアイコン調整 */
-a[aria-label$="のXアカウントを開く"] {
+/* メンバーアイコンのXリンク：ブラウザ標準のリンク装飾を抑える */
+.member-card > a[aria-label$="のXアカウントを開く"] {
     display: block !important;
     width: 100px;
     height: 100px;
     margin: 0 auto 1rem;
+    padding: 0;
     line-height: 0;
-    text-decoration: none;
-    vertical-align: top;
+    font-size: 0;
+    color: inherit;
+    text-decoration: none !important;
+    background: transparent;
+    border: 0;
+    outline: none;
 }
 
-a[aria-label$="のXアカウントを開く"] .member-avatar {
+.member-card > a[aria-label$="のXアカウントを開く"]:link,
+.member-card > a[aria-label$="のXアカウントを開く"]:visited,
+.member-card > a[aria-label$="のXアカウントを開く"]:hover,
+.member-card > a[aria-label$="のXアカウントを開く"]:active {
+    color: inherit;
+    text-decoration: none !important;
+}
+
+.member-card > a[aria-label$="のXアカウントを開く"]:focus-visible {
+    outline: 2px solid #e91e63;
+    outline-offset: 4px;
+    border-radius: 50%;
+}
+
+.member-card > a[aria-label$="のXアカウントを開く"] .member-avatar {
     margin: 0;
 }
 
-.member-avatar > i {
+.member-card > a[aria-label$="のXアカウントを開く"] .member-avatar > i {
     display: block;
     line-height: 1;
     color: #ffffff;

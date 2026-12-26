@@ -830,130 +830,155 @@ if (movieGrid) {
         return checkbox ? checkbox.checked : false;
     }
 
-    // 記事を作成
-    function createNewsPost() {
-        const title = document.querySelector("#news-title").value.trim();
-        const date = document.querySelector("#news-date").value;
-        const time = document.querySelector("#news-time").value;
-        const body = document.querySelector("#news-body").value.trim();
+  // 記事を作成
+function createNewsPost() {
+    const title = document.querySelector("#news-title").value.trim();
+    const date = document.querySelector("#news-date").value;
+    const time = document.querySelector("#news-time").value;
+    const body = document.querySelector("#news-body").value.trim();
 
-        const participantMode =
-            document.querySelector("#news-participant-mode").value;
+    const participantMode =
+        document.querySelector("#news-participant-mode").value;
 
-        const participantCount =
-            document.querySelector("#news-participant-count").value;
+    const participantCount =
+        document.querySelector("#news-participant-count").value;
 
-        const imageInput = document.querySelector("#news-images");
-        const images = imageInput ? Array.from(imageInput.files) : [];
+    const imageInput = document.querySelector("#news-images");
+    const images = imageInput ? Array.from(imageInput.files) : [];
 
-        if (!title) {
-            alert("タイトルを入力してください。");
-            return false;
-        }
-
-        const article = document.createElement("article");
-        article.className = "news-post-card";
-
-        // タイトル
-        const heading = document.createElement("h3");
-        heading.textContent = title;
-        article.appendChild(heading);
-
-        // 日時・参加人数
-        const meta = document.createElement("div");
-        meta.className = "news-post-meta";
-
-        const metaItems = [];
-
-        if (isFieldEnabled("date") && date) {
-            metaItems.push(`開催日：${date}`);
-        }
-
-        if (isFieldEnabled("time") && time) {
-            metaItems.push(`時間：${time}`);
-        }
-
-        if (isFieldEnabled("participants")) {
-            if (participantMode === "unlimited") {
-                metaItems.push("参加人数：制限なし");
-            } else if (participantCount) {
-                metaItems.push(`参加人数：${participantCount}人`);
-            }
-        }
-
-        meta.textContent = metaItems.join("　/ ");
-
-        if (metaItems.length > 0) {
-            article.appendChild(meta);
-        }
-
-        // 本文
-        if (isFieldEnabled("body") && body) {
-            const paragraph = document.createElement("p");
-            paragraph.className = "news-post-body";
-            paragraph.textContent = body;
-            article.appendChild(paragraph);
-        }
-
-        // 画像
-        if (images.length > 0) {
-            const imageContainer = document.createElement("div");
-            imageContainer.className = "news-post-images";
-
-            images.forEach(file => {
-                if (!file.type.startsWith("image/")) return;
-
-                const image = document.createElement("img");
-                image.src = URL.createObjectURL(file);
-                image.alt = title;
-
-                imageContainer.appendChild(image);
-            });
-
-            if (imageContainer.children.length > 0) {
-                article.appendChild(imageContainer);
-            }
-        }
-
-        // NEWS一覧の先頭に追加
-        const emptyState = newsList.querySelector(".news-empty-state");
-        if (emptyState) {
-            emptyState.remove();
-        }
-
-        newsList.prepend(article);
-
-        return true;
+    if (!title) {
+        alert("タイトルを入力してください。");
+        return false;
     }
 
-    // 既存の確認用submit処理より先に実行する
-    form.addEventListener("submit", event => {
-        event.preventDefault();
-        event.stopImmediatePropagation();
+    // 投稿日時を取得
+    const createdAt = new Date();
 
-        const success = createNewsPost();
+    const formattedCreatedAt = new Intl.DateTimeFormat("ja-JP", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+    }).format(createdAt);
 
-        if (success) {
-            alert("NEWS記事を追加しました！");
+    const article = document.createElement("article");
+    article.className = "news-post-card";
 
-            form.reset();
+    // タイトル
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    article.appendChild(heading);
 
-            // リセット後に表示状態を更新
-            form.querySelectorAll("[data-news-field]").forEach(checkbox => {
-                checkbox.dispatchEvent(
-                    new Event("change", { bubbles: true })
-                );
-            });
+    // 投稿日時
+    const postedAt = document.createElement("p");
+    postedAt.className = "news-post-date";
+    postedAt.textContent = `投稿日：${formattedCreatedAt}`;
+    article.appendChild(postedAt);
 
-            const participantMode =
-                document.querySelector("#news-participant-mode");
+    // 日時・参加人数
+    const meta = document.createElement("div");
+    meta.className = "news-post-meta";
 
-            if (participantMode) {
-                participantMode.dispatchEvent(
-                    new Event("change", { bubbles: true })
-                );
-            }
+    const metaItems = [];
+
+    if (isFieldEnabled("date") && date) {
+        metaItems.push(`開催日：${date}`);
+    }
+
+    if (isFieldEnabled("time") && time) {
+        metaItems.push(`時間：${time}`);
+    }
+
+    if (isFieldEnabled("participants")) {
+        if (participantMode === "unlimited") {
+            metaItems.push("参加人数：制限なし");
+        } else if (participantCount) {
+            metaItems.push(`参加人数：${participantCount}人`);
         }
-    }, true);
+    }
 
-})();
+    meta.textContent = metaItems.join("　/ ");
+
+    if (metaItems.length > 0) {
+        article.appendChild(meta);
+    }
+
+    // 本文
+    if (isFieldEnabled("body") && body) {
+        const paragraph = document.createElement("p");
+        paragraph.className = "news-post-body";
+        paragraph.textContent = body;
+        article.appendChild(paragraph);
+    }
+
+    // 画像
+    if (images.length > 0) {
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "news-post-images";
+
+        images.forEach(file => {
+            if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                return;
+            }
+
+            const image = document.createElement("img");
+            image.src = URL.createObjectURL(file);
+            image.alt = title;
+
+            imageContainer.appendChild(image);
+        });
+
+        if (imageContainer.children.length > 0) {
+            article.appendChild(imageContainer);
+        }
+    }
+
+    // 削除ボタン
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "news-delete-button";
+    deleteButton.textContent = "投稿を削除";
+
+    deleteButton.addEventListener("click", () => {
+        const confirmed = confirm(
+            `「${title}」を削除しますか？`
+        );
+
+        if (!confirmed) return;
+
+        article.remove();
+
+        // 記事がなくなった場合は空表示に戻す
+        if (!newsList.querySelector(".news-post-card")) {
+            const emptyState = document.createElement("article");
+            emptyState.className = "news-empty-state";
+
+            const icon = document.createElement("i");
+            icon.className = "far fa-newspaper";
+
+            const heading = document.createElement("h3");
+            heading.textContent = "NEWSはまだありません";
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent =
+                "チームからのお知らせや募集情報をこちらに掲載します。";
+
+            emptyState.append(icon, heading, paragraph);
+            newsList.appendChild(emptyState);
+        }
+    });
+
+    article.appendChild(deleteButton);
+
+    // NEWS一覧の先頭に追加
+    const emptyState = newsList.querySelector(".news-empty-state");
+
+    if (emptyState) {
+        emptyState.remove();
+    }
+
+    newsList.prepend(article);
+
+    return true;
+}

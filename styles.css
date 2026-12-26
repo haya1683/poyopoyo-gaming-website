@@ -1128,3 +1128,30 @@ section {
         flex-direction: column;
     }
 }
+
+/* NEWS：チェックボックスによる表示切り替え */
+.news-form-field[hidden] {
+    display: none !important;
+}
+
+/* NEWS：募集人数の入力欄 */
+#news-participant-count[hidden] {
+    display: none !important;
+}
+
+/* NEWS：投稿削除ボタン */
+.news-delete-button {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 9px 18px;
+    color: #fff;
+    background: rgba(233, 30, 99, 0.2);
+    border: 1px solid #e91e63;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.news-delete-button:hover {
+    background: #e91e63;
+}

@@ -862,42 +862,269 @@ section {
 }
 
 
-/* メンバーアイコンのXリンク：ブラウザ標準のリンク装飾を抑える */
-.member-card > a[aria-label$="のXアカウントを開く"] {
-    display: block !important;
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 1rem;
-    padding: 0;
-    line-height: 0;
-    font-size: 0;
-    color: inherit;
-    text-decoration: none !important;
-    background: transparent;
-    border: 0;
-    outline: none;
+/* ==================================================
+   NEWS SECTION
+   NEWSの見た目・投稿フォーム
+   ================================================== */
+.news {
+    background: rgba(255, 255, 255, 0.025);
+    padding: 90px 0;
 }
 
-.member-card > a[aria-label$="のXアカウントを開く"]:link,
-.member-card > a[aria-label$="のXアカウントを開く"]:visited,
-.member-card > a[aria-label$="のXアカウントを開く"]:hover,
-.member-card > a[aria-label$="のXアカウントを開く"]:active {
-    color: inherit;
-    text-decoration: none !important;
+.news-subtitle {
+    color: #00bcd4;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-top: -1.8rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
 }
 
-.member-card > a[aria-label$="のXアカウントを開く"]:focus-visible {
-    outline: 2px solid #e91e63;
-    outline-offset: 4px;
-    border-radius: 50%;
+.news-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(0, 188, 212, 0.2);
+    border-radius: 14px;
 }
 
-.member-card > a[aria-label$="のXアカウントを開く"] .member-avatar {
+.news-toolbar p {
+    color: #dce7f5;
     margin: 0;
 }
 
-.member-card > a[aria-label$="のXアカウントを開く"] .member-avatar > i {
+.news-admin-panel {
+    margin-bottom: 2.5rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(233, 30, 99, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.news-admin-panel[hidden],
+.news-form-field[hidden],
+#news-participant-count[hidden] {
+    display: none !important;
+}
+
+.news-panel-heading {
+    margin-bottom: 1.5rem;
+}
+
+.news-panel-heading h3 {
+    color: #e91e63;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.news-panel-heading p,
+.news-help {
+    color: #aebed2;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.news-post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.news-field-selection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    padding: 1rem;
+    background: rgba(15, 15, 35, 0.55);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.news-field-label {
+    width: 100%;
+    color: #00bcd4;
+    font-weight: 700;
+}
+
+.news-field-selection label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+.news-field-selection input[type="checkbox"] {
+    accent-color: #e91e63;
+    width: 17px;
+    height: 17px;
+}
+
+.news-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.news-form-field > label {
+    color: #fff;
+    font-weight: 600;
+}
+
+.required-mark {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 5px;
+    background: rgba(233, 30, 99, 0.2);
+    color: #ff80ab;
+    font-size: 0.75rem;
+}
+
+.news-form-field input:not([type="checkbox"]),
+.news-form-field input:not([type="file"]),
+.news-form-field select,
+.news-form-field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.8rem 1rem;
+    color: #fff;
+    background: rgba(15, 15, 35, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 9px;
+    font: inherit;
+}
+
+.news-form-field input[type="file"] {
+    width: 100%;
+    padding: 0.7rem;
+    color: #dce7f5;
+    background: rgba(15, 15, 35, 0.55);
+    border: 1px dashed rgba(0, 188, 212, 0.45);
+    border-radius: 9px;
+}
+
+.news-form-field input:focus,
+.news-form-field select:focus,
+.news-form-field textarea:focus {
+    outline: none;
+    border-color: #e91e63;
+    box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.12);
+}
+
+.news-form-field input::placeholder,
+.news-form-field textarea::placeholder {
+    color: #8295ad;
+}
+
+.news-form-field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.news-form-field select option {
+    color: #fff;
+    background: #1a1a2e;
+}
+
+.news-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+.news-form-actions .btn {
+    min-width: 190px;
+}
+
+.news-image-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.8rem;
+}
+
+.news-image-preview img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 9px;
+    border: 1px solid rgba(233, 30, 99, 0.4);
+}
+
+.news-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.news-empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px dashed rgba(0, 188, 212, 0.35);
+    border-radius: 18px;
+}
+
+.news-empty-state i {
     display: block;
-    line-height: 1;
-    color: #ffffff;
+    margin-bottom: 1rem;
+    color: #e91e63;
+    font-size: 2.5rem;
+}
+
+.news-empty-state h3 {
+    color: #fff;
+    font-family: 'Orbitron', monospace;
+    margin-bottom: 0.6rem;
+}
+
+.news-empty-state p {
+    color: #00bcd4;
+}
+
+@media (max-width: 768px) {
+    .news {
+        padding: 65px 0;
+    }
+
+    .news-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .news-toolbar .btn {
+        width: 100%;
+    }
+
+    .news-admin-panel {
+        padding: 1.25rem;
+    }
+
+    .news-form-actions {
+        flex-direction: column;
+    }
+
+    .news-form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .news-subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .news-field-selection {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }

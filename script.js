@@ -409,7 +409,7 @@ if (movieGrid) {
             media = document.createElement("iframe");
 
             media.src =
-                `https://www.youtube-nocookie.com/embed/${encodeURIComponent(movie.videoId)}`;
+    `https://www.youtube.com/embed/${encodeURIComponent(movie.videoId)}`;
 
             media.title = movie.title;
             media.allow =

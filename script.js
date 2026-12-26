@@ -980,5 +980,45 @@ function createNewsPost() {
 
     newsList.prepend(article);
 
+
     return true;
 }
+
+// 投稿処理
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) {
+        return;
+    }
+
+    const success = createNewsPost();
+
+    if (success) {
+        form.reset();
+
+        // 任意項目の表示状態を更新
+        form.querySelectorAll("[data-news-field]").forEach(checkbox => {
+            checkbox.dispatchEvent(new Event("change"));
+        });
+
+        // 募集人数の表示状態を更新
+        const mode = document.querySelector("#news-participant-mode");
+
+        if (mode) {
+            mode.dispatchEvent(new Event("change"));
+        }
+
+        // 画像プレビューを消去
+        const preview = document.querySelector("#news-image-preview");
+
+        if (preview) {
+            preview.replaceChildren();
+        }
+
+        showNotification("お知らせを追加しました。", "success");
+    }
+});
+
+})();
+

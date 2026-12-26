@@ -1155,3 +1155,10 @@ section {
 .news-delete-button:hover {
     background: #e91e63;
 }
+
+/* NEWS 投稿日のデザイン */
+.news-post-date {
+    color: #8295ad;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}

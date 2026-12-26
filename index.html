@@ -21,6 +21,7 @@
                 <li><a href="#about">私たちについて</a></li>
                 <li><a href="#members">メンバー</a></li>
                 <li><a href="#events">イベント</a></li>
+                <li><a href="#news">NEWS</a></li>
                 <li><a href="#movies">MOVIE</a></li>
                 <li><a href="#contact">お問い合わせ</a></li>
             </ul>
@@ -94,11 +95,9 @@
             <h2 class="section-title">メンバー紹介</h2>
             <div class="members-grid">
                 <div class="member-card">
-                    <a href="https://x.com/R6sGin1" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="すーぱーぎんちゃんのXアカウントを開く">
                     <div class="member-avatar">
                         <i class="fas fa-user-circle"></i>
                     </div>
-                </a>
                     <h3>すーぱーぎんちゃん</h3>
                     <p class="member-role">テクおじ / Controller</p>
                     <div class="member-description-toggle">
@@ -116,11 +115,9 @@
                     </div>
                 </div>
                 <div class="member-card">
-                    <a href="https://x.com/hqqsky" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="poyoのXアカウントを開く">
                     <div class="member-avatar">
                         <img src="images/poyo-icon.jpeg" alt="poyo" class="member-icon">
                     </div>
-                </a>
                     <h3>poyo</h3>
                     <p class="member-role">めんへら / Flex</p>
                     <div class="member-description-toggle">
@@ -139,11 +136,9 @@
                     </div>
                 </div>
                 <div class="member-card">
-                    <a href="https://x.com/_ny_lov" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="HayatoのXアカウントを開く">
                     <div class="member-avatar">
                         <img src="images/hayato-icon.jpg" alt="Hayato" class="member-icon">
                     </div>
-                </a>
                     <h3>Hayato</h3>
                     <p class="member-role">義務 / Duelist</p>
                     <div class="member-description-toggle">
@@ -161,11 +156,9 @@
                     </div>
                 </div>
                 <div class="member-card">
-                    <a href="https://x.com/ryou_tvvv" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="ryouのXアカウントを開く">
                     <div class="member-avatar">
                         <img src="images/ryou-icon.jpg" alt="ryou" class="member-icon">
                     </div>
-                </a>
                     <h3>ryou</h3>
                     <p class="member-role">禁酒 / Duelist</p>
                     <div class="member-description-toggle">
@@ -182,11 +175,9 @@
                     </div>
                 </div>
                 <div class="member-card">
-                    <a href="https://x.com/hykm0923" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="kittoのXアカウントを開く">
                     <div class="member-avatar">
                         <img src="images/kitto-icon.jpeg" alt="kitto" class="member-icon">
                     </div>
-                </a>
                     <h3>kitto</h3>
                     <p class="member-role">オネェ / Flex</p>
                     <div class="member-description-toggle">
@@ -203,11 +194,9 @@
                     </div>
                 </div>
                 <div class="member-card">
-                    <a href="https://x.com/nodoame_da_yoh" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="歩くのど飴のXアカウントを開く">
                     <div class="member-avatar">
                         <img src="images/nodoame-icon.png" alt="歩くのど飴" class="member-icon">
                     </div>
-                </a>
                     <h3>歩くのど飴</h3>
                     <p class="member-role">2人目のはやと / Initiator</p>
                     <div class="member-description-toggle">
@@ -225,11 +214,9 @@
                 </div>
                 <!-- sena -->
                 <div class="member-card">
-                    <a href="https://x.com/xxmer47" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="senaのXアカウントを開く">
                     <div class="member-avatar">
                         <i class="fas fa-user-circle"></i>
                     </div>
-                </a>
                     <h3>sena</h3>
                     <p class="member-role">クソガキ / Duelist</p>
                     <div class="member-description-toggle">
@@ -244,11 +231,9 @@
 
                                 <!-- K-chan -->
                 <div class="member-card">
-                    <a href="https://x.com/N_fuu_K" target="_blank" rel="noopener noreferrer" style="display: inline-block;" aria-label="K-chanのXアカウントを開く">
                     <div class="member-avatar kchan-avatar">
                         <img src="images/K-chan.jpg" alt="K-chan">
                     </div>
-                </a>
                     <h3>K-chan</h3>
                     <p class="member-role">美少女K / Sentinel</p>
                     <div class="member-description-toggle">
@@ -296,6 +281,97 @@
                     <p>みんなでわいわい楽しもう！</p>
                    
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS Section -->
+    <section id="news" class="news">
+        <div class="container">
+            <h2 class="section-title">NEWS</h2>
+            <p class="news-subtitle">POYOPOYO GAMING NEWS &amp; ANNOUNCEMENTS</p>
+
+            <div class="news-toolbar">
+                <p>チームからのお知らせ・募集・アンケートを掲載します。</p>
+                <button type="button" class="btn btn-primary" id="news-admin-toggle">
+                    <i class="fas fa-pen"></i> お知らせを作成
+                </button>
+            </div>
+
+            <!-- 投稿フォーム：次の段階で管理者認証・データ保存を接続します -->
+            <div class="news-admin-panel" id="news-admin-panel" hidden>
+                <div class="news-panel-heading">
+                    <h3>お知らせ作成</h3>
+                    <p>掲載したい項目を選択してください。選んだ項目だけ入力欄に表示されます。</p>
+                </div>
+
+                <form id="news-post-form" class="news-post-form">
+                    <div class="news-field-selection">
+                        <span class="news-field-label">表示する項目</span>
+                        <label><input type="checkbox" data-news-field="date" checked> 日付</label>
+                        <label><input type="checkbox" data-news-field="time" checked> 時刻</label>
+                        <label><input type="checkbox" data-news-field="participants"> 募集人数</label>
+                        <label><input type="checkbox" data-news-field="body" checked> 詳細・補足</label>
+                    </div>
+
+                    <div class="news-form-field">
+                        <label for="news-title">タイトル <span class="required-mark">必須</span></label>
+                        <input id="news-title" name="title" type="text" maxlength="100" placeholder="例：カスタムマッチ開催のお知らせ" required>
+                    </div>
+
+                    <div class="news-form-field" data-news-input="date">
+                        <label for="news-date">開催日・掲載日</label>
+                        <input id="news-date" name="date" type="date">
+                    </div>
+
+                    <div class="news-form-field" data-news-input="time">
+                        <label for="news-time">時刻</label>
+                        <input id="news-time" name="time" type="text" placeholder="例：21:00～">
+                    </div>
+
+                    <div class="news-form-field" data-news-input="participants">
+                        <label for="news-participant-mode">募集人数</label>
+                        <select id="news-participant-mode" name="participantMode">
+                            <option value="unlimited">人数制限なし</option>
+                            <option value="limited">人数を指定する</option>
+                        </select>
+                        <input id="news-participant-count" name="participantCount" type="number" min="1" max="999" placeholder="募集人数" hidden>
+                    </div>
+
+                    <div class="news-form-field" data-news-input="body">
+                        <label for="news-body">詳細・補足</label>
+                        <textarea id="news-body" name="body" rows="5" maxlength="3000" placeholder="開催内容や参加方法など"></textarea>
+                    </div>
+
+                    <div class="news-form-field">
+                        <label for="news-images">画像添付（複数選択可）</label>
+                        <input id="news-images" name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+                        <div id="news-image-preview" class="news-image-preview" aria-live="polite"></div>
+                        <p class="news-help">PNG・JPG・WebPに対応予定です。画像の保存機能はSupabase接続後に有効になります。</p>
+                    </div>
+
+                    <div class="news-form-field">
+                        <label for="news-vote-identity">投票の表示方式（投票付き投稿の場合）</label>
+                        <select id="news-vote-identity" name="voteIdentity">
+                            <option value="anonymous">匿名投票</option>
+                            <option value="named">記名投票</option>
+                        </select>
+                    </div>
+
+                    <div class="news-form-actions">
+                        <button type="button" class="btn btn-secondary" id="news-discord-copy">Discord告知文をコピー</button>
+                        <button type="submit" class="btn btn-primary">投稿内容を確認</button>
+                    </div>
+                    <p class="news-help">※ 現段階では画面の試作です。投稿の公開・保存、管理者認証、投票機能はまだ動作しません。</p>
+                </form>
+            </div>
+
+            <div id="news-list" class="news-list" aria-live="polite">
+                <article class="news-empty-state">
+                    <i class="far fa-newspaper"></i>
+                    <h3>NEWSはまだありません</h3>
+                    <p>チームからのお知らせや募集情報をこちらに掲載します。</p>
+                </article>
             </div>
         </div>
     </section>
@@ -363,6 +439,7 @@
                         <li><a href="#about">私たちについて</a></li>
                         <li><a href="#members">メンバー</a></li>
                         <li><a href="#events">イベント</a></li>
+                        <li><a href="#news">NEWS</a></li>
                         <li><a href="#movies">MOVIE</a></li>
                     </ul>
                 </div>

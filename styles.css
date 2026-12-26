@@ -860,3 +860,25 @@ section {
     display: block;
     margin: 0;
 }
+
+
+/* Xプロフィールリンク内のメンバーアイコン調整 */
+a[aria-label$="のXアカウントを開く"] {
+    display: block !important;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    line-height: 0;
+    text-decoration: none;
+    vertical-align: top;
+}
+
+a[aria-label$="のXアカウントを開く"] .member-avatar {
+    margin: 0;
+}
+
+.member-avatar > i {
+    display: block;
+    line-height: 1;
+    color: #ffffff;
+}

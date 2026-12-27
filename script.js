@@ -375,14 +375,15 @@ document.head.appendChild(rainbowStyle);
 
 
 
+
 /* =========================
    MOVIE GALLERY
-   MP4動画専用
+   YouTube動画専用
 ========================= */
 
 const movies = [
     {
-        file: "のどあめ2026クリップまとめ.mp4",
+        videoId: "0xujPShQdo4",
         title: "のどあめ 2026 CLIP",
         description: "2026年のVALORANTクリップまとめ",
         category: "HIGHLIGHTS"
@@ -398,32 +399,20 @@ if (movieGrid) {
         const card = document.createElement("article");
         card.className = "movie-card";
 
-        const video = document.createElement("video");
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
+        const iframe = document.createElement("iframe");
 
-        const source = document.createElement("source");
-        source.src = `videos/${movie.file}`;
-        source.type = "video/mp4";
-
-        video.appendChild(source);
-
-        video.addEventListener("play", () => {
-            movieGrid.querySelectorAll("video").forEach(otherVideo => {
-                if (otherVideo !== video) {
-                    otherVideo.pause();
-                }
-            });
-        });
+        iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(movie.videoId)}`;
+        iframe.title = movie.title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
 
         const info = document.createElement("div");
         info.className = "movie-info";
 
         const label = document.createElement("span");
         label.className = "movie-number";
-        label.textContent =
-            `MOVIE ${String(index + 1).padStart(2, "0")} / ${movie.category}`;
+        label.textContent = `MOVIE ${String(index + 1).padStart(2, "0")} / ${movie.category}`;
 
         const title = document.createElement("h3");
         title.textContent = movie.title;
@@ -432,11 +421,10 @@ if (movieGrid) {
         description.textContent = movie.description;
 
         info.append(label, title, description);
-        card.append(video, info);
+        card.append(iframe, info);
         movieGrid.appendChild(card);
     });
 }
-
 
 /* =========================
    NEWS FORM - フロントエンド試作

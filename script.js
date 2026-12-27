@@ -374,71 +374,48 @@ document.head.appendChild(rainbowStyle);
 
 
 
+
 /* =========================
    MOVIE GALLERY
-   MP4とYouTube動画の両方に対応
+   MP4動画専用
 ========================= */
 
 const movies = [
     {
-        type: "mp4",
         file: "のどあめ2026クリップまとめ.mp4",
         title: "のどあめ 2026 CLIP",
         description: "2026年のVALORANTクリップまとめ",
         category: "HIGHLIGHTS"
-    },
-    {
-        type: "youtube",
-        videoId: "0xujPShQdo4",
-        title: "YouTube MOVIE",
-        description: "POYOPOYO GAMING YouTube動画",
-        category: "YOUTUBE"
     }
 ];
 
 const movieGrid = document.querySelector("#movie-grid");
 
 if (movieGrid) {
+    movieGrid.innerHTML = "";
+
     movies.forEach((movie, index) => {
         const card = document.createElement("article");
         card.className = "movie-card";
 
-        let media;
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
 
-        if (movie.type === "youtube") {
-            media = document.createElement("iframe");
+        const source = document.createElement("source");
+        source.src = `videos/${movie.file}`;
+        source.type = "video/mp4";
 
-            media.src =
-    `https://www.youtube.com/embed/${encodeURIComponent(movie.videoId)}`;
+        video.appendChild(source);
 
-            media.title = movie.title;
-            media.allow =
-                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            media.allowFullscreen = true;
-            media.referrerPolicy = "strict-origin-when-cross-origin";
-
-        } else {
-            media = document.createElement("video");
-            media.controls = true;
-            media.playsInline = true;
-            media.preload = "metadata";
-
-            const source = document.createElement("source");
-            source.src = `videos/${movie.file}`;
-            source.type = "video/mp4";
-
-            media.appendChild(source);
-        }
-
-        if (movie.type === "mp4") {
-            media.addEventListener("play", () => {
-                movieGrid.querySelectorAll("video").forEach(otherVideo => {
-                    if (otherVideo !== media) {
-                        otherVideo.pause();
-                    }
-                });
+        video.addEventListener("play", () => {
+            movieGrid.querySelectorAll("video").forEach(otherVideo => {
+                if (otherVideo !== video) {
+                    otherVideo.pause();
+                }
             });
-        }
+        });
 
         const info = document.createElement("div");
         info.className = "movie-info";
@@ -455,7 +432,7 @@ if (movieGrid) {
         description.textContent = movie.description;
 
         info.append(label, title, description);
-        card.append(media, info);
+        card.append(video, info);
         movieGrid.appendChild(card);
     });
 }
